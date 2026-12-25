@@ -17,3 +17,4 @@ Central documentation index for the homelab infrastructure repository, organized
 
 ## Architecture Decision Records (ADRs)
 - [ADR-0001: Use Dockerized Tailscale Serve for Remote Intranet Access](adr/0001-tailscale-private-intranet.md) — `Proposed`
+- [ADR-0002: Protect `main` With GitHub Rulesets and Local Pre-Push Hooks](adr/0002-protect-main-branch-workflow.md) — `Accepted`
