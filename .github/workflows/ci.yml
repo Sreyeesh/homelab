@@ -24,3 +24,20 @@ jobs:
 
       - name: Run repository validation script
         run: ./scripts/validate-repo.sh
+
+      - name: Notify Slack on main push
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          JOB_STATUS: ${{ job.status }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "SLACK_WEBHOOK_URL not configured; skipping notification."
+            exit 0
+          fi
+          icon="✅"
+          [ "$JOB_STATUS" = "success" ] || icon="❌"
+          summary="$(printf '%s' "$COMMIT_MSG" | head -n 1)"
+          payload="$(jq -n --arg text "${icon} *homelab CI (${JOB_STATUS})* on \`main\`: ${summary} — ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" '{text: $text}')"
+          curl -fsS -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
