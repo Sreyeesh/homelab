@@ -66,7 +66,7 @@ flowchart LR
 ### A. Tailscale Gateway (`compose/tailscale/`)
 - **`compose/tailscale/docker-compose.yml` (NEW):** Official `tailscale/tailscale:latest` container (`hostname: homelab`, `TS_USERSPACE=true`, `TS_AUTHKEY=${TS_AUTHKEY:-}`, `TS_SERVE_CONFIG=/config/serve-config.json`, persistent `tailscale_state` volume, `mem_limit: 128m`, external `homelab-proxy` network).
 - **`compose/tailscale/serve-config.json` (NEW):** Terminates HTTPS on `:443` for `${TS_CERT_DOMAIN}:443` and proxies `/` to `http://caddy:80`.
-- **`compose/tailscale/.env.example` (NEW):** Safe template showing `TS_AUTHKEY=tskey-auth-replace-me`.
+- **`compose/tailscale/.env.example` (NEW):** Safe template showing `TS_AUTHKEY=<your-tailscale-auth-key>`.
 
 ### B. Intranet Portal & Reverse Proxy (`compose/proxy/`)
 - **`compose/proxy/intranet/index.html` (NEW):** Responsive, iPad-friendly dark-mode static HTML/CSS intranet homepage (zero external CDN requests) linking to `/grafana/`, `/prometheus/`, and upcoming Sprint 2 apps.
