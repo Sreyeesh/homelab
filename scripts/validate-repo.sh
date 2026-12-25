@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "==> 1. Checking Bash scripts..."
-shellcheck scripts/*.sh
+shellcheck scripts/*.sh .githooks/*
 
 echo "==> 2. Checking Docker Compose files..."
 for file in compose/*/docker-compose.yml; do
