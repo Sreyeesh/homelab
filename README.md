@@ -1,8 +1,8 @@
-# Homelab — DevOps & SRE Infrastructure Lab
+# Homelab
 
-A reproducible, Git-controlled infrastructure and observability lab operated with real startup engineering discipline: protected `main` branch rulesets, automated CI validation, dashboard-as-code, SRE runbooks, blameless postmortems, and Architecture Decision Records (ADRs/RFCs).
+My Docker and Linux homelab. Compose stacks, Prometheus alerts, Grafana dashboards, runbooks, and CI checks all live in Git so I can tear down and rebuild the stack without manual UI setup.
 
-## Architecture (Sprint 1 — Live)
+## Architecture (Sprint 1)
 
 ```mermaid
 flowchart LR
@@ -27,11 +27,11 @@ flowchart LR
     Prom -->|"Scrape 15s"| CA
 ```
 
-## What's Built So Far
-- **Reverse Proxy & Network Isolation:** Caddy (`compose/proxy/`) routing `grafana.localhost:8080` and `prometheus.localhost:8080` over a dedicated `homelab-proxy` Docker network—zero backend ports exposed directly to the host.
-- **Observability-as-Code:** Prometheus scraping host (`node-exporter`) and container (`ghcr.io/google/cadvisor:0.55.1`) metrics, 4 verified alert rules (`TargetDown`, `HostHighDiskUsage`, `HostHighMemoryUsage`, `ContainerHighMemoryUsage`), and a 6-panel Grafana dashboard auto-provisioned from Git (`compose/observability/`).
-- **Lifecycle Automation:** `scripts/lab.sh up|down|status` starts and stops stacks in dependency order while preserving persistent Docker volumes.
-- **Change Control & CI/CD:** Local `.githooks/pre-push` hook + GitHub Ruleset (`protect-main`) requiring PRs, passing `Validate Homelab Repo` CI (`shellcheck` + `docker compose config`), squash-merges, and automated Slack `#dev-log` notifications on `main` pushes.
+## What's Running
+- **Reverse Proxy:** Caddy (`compose/proxy/`) routes `grafana.localhost:8080` and `prometheus.localhost:8080` over the `homelab-proxy` Docker network so backend ports stay internal.
+- **Monitoring & Alerts:** Prometheus scrapes `node-exporter` and `ghcr.io/google/cadvisor:0.55.1`, evaluates 4 alert rules (`TargetDown`, `HostHighDiskUsage`, `HostHighMemoryUsage`, `ContainerHighMemoryUsage`), and feeds a 6-panel Grafana dashboard provisioned from Git (`compose/observability/`).
+- **Lifecycle Script:** `scripts/lab.sh up|down|status` brings stacks up and down in order without touching persistent volumes.
+- **Git & CI:** Local `.githooks/pre-push` hook and a GitHub Ruleset on `main` require PRs, passing `shellcheck` + `docker compose config` CI checks, squash-merges, and post build results to Slack (`#dev-log`).
 
 ## Quick Start
 
