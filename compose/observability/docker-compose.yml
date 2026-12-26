@@ -7,6 +7,7 @@ services:
       - "--storage.tsdb.retention.time=7d"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus_data:/prometheus
     networks:
       - observability
@@ -31,7 +32,7 @@ services:
     restart: unless-stopped
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    image: ghcr.io/google/cadvisor:0.55.1
     container_name: homelab-cadvisor
     privileged: true
     volumes:
@@ -56,7 +57,7 @@ services:
     networks:
       - observability
       - proxy
-    mem_limit: 256m
+    mem_limit: 512m
     restart: unless-stopped
 
 networks:
