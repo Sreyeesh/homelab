@@ -12,7 +12,7 @@ Tracking Milestone 1 (`HL-01` → `HL-15`) across 4 weekly sprints on [`Sreyeesh
 ## Sprint 1: CI Foundation & Laptop Observability (Dec 23–27)
 - [x] [#1](https://github.com/Sreyeesh/homelab/issues/1) **HL-01:** Set up workplace PR workflow, templates & starter CI
 - [x] [#2](https://github.com/Sreyeesh/homelab/issues/2) **HL-02:** Set up Caddy reverse proxy + local laptop observability stack (disk, RAM, CPU, Docker)
-- [ ] [#3](https://github.com/Sreyeesh/homelab/issues/3) **HL-03:** Add laptop disk/RAM alerts, Grafana dashboard-as-code & Disk-Full Runbook
+- [x] [#3](https://github.com/Sreyeesh/homelab/issues/3) **HL-03:** Add laptop disk/RAM alerts, Grafana dashboard-as-code & Disk-Full Runbook
 
 ## Sprint 2: Stateful Services, Log Hygiene & DR (Dec 28–Jan 3)
 - [ ] [#4](https://github.com/Sreyeesh/homelab/issues/4) **HL-04:** Deploy self-hosted app stack with isolated Postgres, mem limits & Docker log rotation

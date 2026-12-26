@@ -1,0 +1,43 @@
+groups:
+  - name: homelab-availability
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Scrape target {{ $labels.job }} is down"
+          description: "Prometheus has failed to scrape {{ $labels.instance }} (job={{ $labels.job }}) for more than 1 minute."
+
+  - name: homelab-host-resources
+    rules:
+      - alert: HostHighDiskUsage
+        expr: (1 - (node_filesystem_avail_bytes{mountpoint=~"/|/var/lib",fstype!~"tmpfs|overlay|rootfs"} / node_filesystem_size_bytes{mountpoint=~"/|/var/lib",fstype!~"tmpfs|overlay|rootfs"})) * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host disk usage above 85% on {{ $labels.mountpoint }}"
+          description: "Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} is at {{ printf \"%.1f\" $value }}% capacity."
+          runbook: "runbooks/high-disk-usage.md"
+
+      - alert: HostHighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host memory usage above 85%"
+          description: "Available host memory on {{ $labels.instance }} dropped below 15% ({{ printf \"%.1f\" $value }}% used)."
+
+  - name: homelab-containers
+    rules:
+      - alert: ContainerHighMemoryUsage
+        expr: (container_memory_working_set_bytes{id=~"/docker/[0-9a-f]{64}"} / (container_spec_memory_limit_bytes{id=~"/docker/[0-9a-f]{64}"} > 0)) * 100 > 85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Container memory usage above 85% ({{ $labels.id }})"
+          description: "Container {{ $labels.id }} is using {{ printf \"%.1f\" $value }}% of its configured mem_limit (OOMKill risk)."
