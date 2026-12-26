@@ -1,6 +1,6 @@
 # ADR-0003: On-Demand Laptop Homelab Operations & 24/7 Upgrade Path
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-24
 - **Related RFC:** [RFC-0002: On-Demand Laptop Homelab Lifecycle Operations](../rfcs/0002-laptop-lifecycle-operations.md)
 

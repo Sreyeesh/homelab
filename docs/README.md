@@ -14,9 +14,9 @@ Central documentation index for the homelab infrastructure repository, organized
 
 ## Active RFCs (Design Specs)
 - [RFC-0001: Private Company-Style Intranet Portal via Tailscale](rfcs/0001-tailscale-intranet-portal.md) — `Proposed`
-- [RFC-0002: On-Demand Laptop Homelab Lifecycle Operations](rfcs/0002-laptop-lifecycle-operations.md) — `Proposed`
+- [RFC-0002: On-Demand Laptop Homelab Lifecycle Operations](rfcs/0002-laptop-lifecycle-operations.md) — `Implemented`
 
 ## Architecture Decision Records (ADRs)
 - [ADR-0001: Use Dockerized Tailscale Serve for Remote Intranet Access](adr/0001-tailscale-private-intranet.md) — `Proposed`
 - [ADR-0002: Protect `main` With GitHub Rulesets and Local Pre-Push Hooks](adr/0002-protect-main-branch-workflow.md) — `Accepted`
-- [ADR-0003: On-Demand Laptop Homelab Operations & 24/7 Upgrade Path](adr/0003-on-demand-laptop-operations.md) — `Proposed`
+- [ADR-0003: On-Demand Laptop Homelab Operations & 24/7 Upgrade Path](adr/0003-on-demand-laptop-operations.md) — `Accepted`
