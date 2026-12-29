@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: homelab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-linkding}
+      POSTGRES_USER: ${POSTGRES_USER:-linkding}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-placeholder}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
