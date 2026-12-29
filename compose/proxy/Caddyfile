@@ -13,3 +13,6 @@ http://prometheus.localhost {
 http://grafana.localhost {
     reverse_proxy grafana:3000
 }
+http://linkding.localhost {
+    reverse_proxy linkding:9090
+  }
