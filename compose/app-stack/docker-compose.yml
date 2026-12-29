@@ -1,3 +1,9 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -9,5 +15,22 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-placeholder}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-internal
+    mem_limit: 256m
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   postgres_data:
+networks:
+  app-internal:
+    name: homelab-app-internal
+    internal: true
+  proxy:
+    name: homelab-proxy
+    external: true
