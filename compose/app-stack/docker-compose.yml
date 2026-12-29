@@ -25,6 +25,28 @@ services:
       timeout: 5s
       retries: 5
 
+  linkding:
+    image: sissbruecker/linkding:latest
+    container_name: homelab-linkding
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      LD_DB_ENGINE: postgres
+      LD_DB_HOST: postgres
+      LD_DB_PORT: 5432
+      LD_DB_DATABASE: ${POSTGRES_DB:-linkding}
+      LD_DB_USER: ${POSTGRES_USER:-linkding}
+      LD_DB_PASSWORD: ${POSTGRES_PASSWORD:-dev-placeholder}
+      LD_SUPERUSER_NAME: ${LD_SUPERUSER_NAME:-admin}
+      LD_SUPERUSER_PASSWORD: ${LD_SUPERUSER_PASSWORD:-dev-placeholder}
+    networks:
+      - app-internal
+      - proxy
+    mem_limit: 256m
+    logging: *default-logging
+    restart: unless-stopped
+
 volumes:
   postgres_data:
 networks:
