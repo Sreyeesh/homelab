@@ -7,3 +7,4 @@ id_ed25519*
 *.tfstate
 *.tfstate.*
 .terraform/
+backups/
