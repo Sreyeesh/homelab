@@ -18,7 +18,7 @@ Tracking Milestone 1 (`HL-01` → `HL-15`) across 4 weekly sprints on [`Sreyeesh
 - [x] [#4](https://github.com/Sreyeesh/homelab/issues/4) **HL-04:** Deploy self-hosted app stack with isolated Postgres, mem limits & Docker log rotation
 - [x] [#5](https://github.com/Sreyeesh/homelab/issues/5) **HL-05:** Break-fix drill — diagnose Caddy 502 Bad Gateway & write blameless postmortem
 - [x] [#6](https://github.com/Sreyeesh/homelab/issues/6) **HL-06:** Automated Postgres backup script, laptop DR runbook & timed restore drill (measure RTO)
-- [ ] [#7](https://github.com/Sreyeesh/homelab/issues/7) **HL-07:** Break-fix drill — trigger & triage an OOMKill (ExitCode 137) + log triage
+- [x] [#7](https://github.com/Sreyeesh/homelab/issues/7) **HL-07:** Break-fix drill — trigger & triage an OOMKill (ExitCode 137) + log triage
 
 ## Sprint 3: Ansible Automation & Beginner OpenTofu (Jan 4–10)
 - [ ] [#8](https://github.com/Sreyeesh/homelab/issues/8) **HL-08:** Stand up 2-node Docker SSH lab & run idempotent Ansible baseline playbook
